@@ -18,7 +18,7 @@ using InvasivePredation
 
 basepath = InvasivePredation.basepath
 
-s = InvasivePredation.load_settings()
+(; rodent) = s = InvasivePredation.load_settings()
 (; stochastic_rates, max_yield_fraction) = InvasivePredation.get_max_yield_fraction()
 
 # Stochasticity reduces yield

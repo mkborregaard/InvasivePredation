@@ -164,7 +164,7 @@ fig = let
         plot_populations!(fig, model, lc_ks, i; hideticks=i != 1, label=true)
     end
     Legend(fig[1, 4], axs[1]; framevisible=false)
-    rowgap!(fig.layout, 1, 0)
+    rowgap!(fig.layout, 0, 0) # gap between label row 0 and plot row 1
     rowsize!(fig.layout, 0, Relative(0.1))
     fig
 end
@@ -413,8 +413,8 @@ fig = let ylabelsize=20
     # Rodents
     rodent_axs = map(1:3) do i
         ax = Axis(fig[1, 1 + i]; aspect=1)
-        rA = round.(getindex.(output[end].rodents, i) ./ 10) .* 10
-        A = rebuild(; missingval=0.0u"ha^-1")
+        rA = round.(u"ha^-1", getindex.(output[end].rodents, i) ./ 10) .* 10
+        A = ustrip.(u"ha^-1", rA)
         r = image!(ax, A;
             colormap=:tempo,
             interpolate=false,
@@ -424,7 +424,7 @@ fig = let ylabelsize=20
     end
     # Cats
     cat_ax = Axis(fig[1, 2 + length(rodent_axs)]; aspect=1)
-    c = image!(cat_ax, rebuild(output[end].cats; missingval=0.0u"ha^-1");
+    c = image!(cat_ax, ustrip.(u"ha^-1", output[end].cats);
         colormap=Reverse(:solar),
         interpolate=false,
         colorrange=(0.0, 0.07),

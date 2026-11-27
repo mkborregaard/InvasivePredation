@@ -38,3 +38,47 @@ StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
 StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
 Stencils = "264155e8-78a8-466a-aa59-c9b28c34d21a"
 Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
+
+# Unregistered or unreleased dependencies come from forks under mkborregaard,
+# synced weekly from upstream. Requires Julia 1.11 or later.
+[sources]
+Dispersal = {url = "https://github.com/mkborregaard/Dispersal.jl", rev = "maintained"}
+DynamicGrids = {url = "https://github.com/mkborregaard/DynamicGrids.jl", rev = "maintained"}
+LandscapeChange = {url = "https://github.com/mkborregaard/LandscapeChange.jl", rev = "maintained"}
+
+[compat]
+ArchGDAL = "0.10"
+CSV = "1"
+CairoMakie = "0.15"
+ColorSchemes = "3"
+ColorVectorSpace = "0.11"
+Colors = "0.13"
+DataFrames = "1"
+DimensionalData = "0.30"
+Dispersal = "0.7"
+Distributions = "0.25"
+DynamicGrids = "0.21"
+FHist = "0.11"
+GLMakie = "0.13"
+GraphMakie = "0.6"
+Graphs = "1"
+InvertedIndices = "1"
+LandscapeChange = "0.1"
+LsqFit = "0.16"
+Makie = "0.24"
+ModelParameters = "0.4.4"
+NCDatasets = "0.14"
+NLopt = "1"
+NetworkLayout = "0.4"
+NeutralLandscapes = "0.1"
+Optimization = "5"
+OptimizationNLopt = "0.3"
+OptimizationOptimJL = "0.4"
+Rasters = "0.15"
+Revise = "3"
+Setfield = "1"
+StaticArrays = "1"
+StatsBase = "0.34"
+Stencils = "0.3"
+Unitful = "1"
+julia = "1.11"

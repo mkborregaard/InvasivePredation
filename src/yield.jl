@@ -42,7 +42,13 @@ end
 function optimise_hunting(p)
     x0 = [0.01]
     prob = OptimizationProblem(rodent_loss, x0, p; lb=[0.0], ub=[1.0])
-    sol = solve(prob, SAMIN(); maxiters=10000)
+    # Optim 2 caps SAMIN by objective evaluations rather than iterations. The
+    # objective is stochastic so SAMIN never converges, its search width shrinks
+    # to zero, proposals repeat a cached point and the evaluation cap is never
+    # reached. Stop on the iteration count instead, as Optim 1 did.
+    maxiters = 10000
+    stop_at_maxiters(state, loss) = state.iter >= maxiters
+    sol = solve(prob, SAMIN(); maxiters, callback=stop_at_maxiters)
     frac = sol.u[1]
     x = rodent_func(frac, p)
     take = x.taken
